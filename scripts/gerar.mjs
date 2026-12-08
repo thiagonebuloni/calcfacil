@@ -50,7 +50,8 @@ for (const c of calculadoras) {
   const caminho = `/${c.slug}/`;
   const titulo = tokens(c.titulo), descricao = tokens(c.descricao);
   const rel = c.relacionadas.map((s) => calculadoras.find((x) => x.slug === s));
-  const slot = (nome) => `<div class="ad-slot" data-slot="${nome}" hidden></div>`;
+  // AdSense desativado: slots de anúncio não são mais renderizados nas páginas.
+  const slot = (nome) => `<!-- <div class="ad-slot" data-slot="${nome}" hidden></div> -->`;
 
   const corpo = `
 <nav class="migalhas" aria-label="Você está em"><a href="/">Início</a> / <span>${esc(c.nomeCurto)}</span></nav>
@@ -115,7 +116,9 @@ for (const a of blog) {
 ${tokens(a.corpo)}
 <p><a class="btn" href="/${calc.slug}/">Abrir a ${esc(calc.nome.toLowerCase())}</a></p>
 ${a.afiliado ? `<div data-afiliado="${esc(a.afiliado)}"></div>` : ''}
+<!-- AdSense desativado: slot de anúncio não renderizado.
 <div class="ad-slot" data-slot="fim" hidden></div>
+-->
 <aside class="aviso-legal"><p>Conteúdo informativo. Não substitui a orientação de um profissional. <a href="/aviso-legal/">Aviso legal</a>.</p></aside>
 </article>`,
     ld: [

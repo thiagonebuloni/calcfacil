@@ -98,9 +98,13 @@ ${tipoOG === 'article' && dataPublicacao ? `<meta property="article:published_ti
 <meta name="twitter:image" content="${esc(cfg.url.replace(/\/$/, '') + '/assets/img/og.png')}">
 <meta name="twitter:image:alt" content="${esc(titulo)}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<!-- AdSense desativado: não exibe nas páginas.
 ${metaAdsense}
+-->
 ${metaSearchConsole}
+<!-- AdSense desativado: não exibe nas páginas.
 ${snippetAdsense(cfg.adsenseClient)}
+-->
 <link rel="stylesheet" href="/assets/css/base.css">
 ${ld.map(jsonld).join('\n')}
 </head>
@@ -125,7 +129,9 @@ ${corpo}
       <a href="/aviso-legal/">Aviso legal</a>
       <button type="button" class="link" data-abrir-cookies hidden>Preferências de cookies</button>
     </nav>
+    <!-- HelloSafe desativado: não exibe nas páginas.
     <p>Planejando uma viagem? Compare seguro viagem — <a href="https://www.awin1.com/cread.php?awinmid=128757&awinaffid=3132449&ued=https%3A%2F%2Fhellosafe.com.br%2Fseguro-viagem" rel="sponsored noopener" target="_blank">publicidade</a>.</p>
+    -->
     <p>Economizar com consciência? Aproveite as +70 formas para economizar — <a href="https://go.hotmart.com/F108245511X?dp=1" rel="sponsored noopener" target="_blank">publicidade</a>.</p>
     <p>Os resultados são estimativas informativas e não substituem contador, advogado ou consultor financeiro. Este site pode receber comissão por indicações feitas por links de afiliados, sempre identificados como publicidade.</p>
     <p>© ${new Date().getFullYear()} ${nome}. Tabelas de INSS e IRRF vigentes em ${cfg._vigenciaBR}.</p>

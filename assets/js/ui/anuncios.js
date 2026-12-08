@@ -22,27 +22,23 @@ export function ativarTerceiros(cfg) {
     injetar(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(cfg.gaId)}`);
   }
 
-  if (cfg.adsenseClient) {
-    // O snippet do AdSense ja esta no <head> de todas as paginas
-    // (scripts/layout.mjs). O Google exige que ele esteja no HTML servido para
-    // verificar o site. Ele e assincrono e nao pede anuncios sozinho: so quando
-    // existem elementos <ins class="adsbygoogle"> na pagina e que a requisicao
-    // de anuncio acontece. Por isso, os <ins> so sao criados aqui, depois do
-    // consentimento de cookies.
-    document.querySelectorAll('.ad-slot[data-slot]').forEach((slot) => {
-      const id = cfg.adsenseSlots?.[slot.dataset.slot];
-      if (!id) return;
-      const ins = document.createElement('ins');
-      ins.className = 'adsbygoogle';
-      ins.setAttribute('data-ad-client', cfg.adsenseClient);
-      ins.setAttribute('data-ad-slot', id);
-      ins.setAttribute('data-ad-format', 'auto');
-      ins.setAttribute('data-full-width-responsive', 'true');
-      slot.append(ins);
-      slot.hidden = false;
-      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { /* ignora */ }
-    });
-  }
+  // AdSense desativado: os anuncios nao sao mais injetados nas páginas,
+  // independentemente do consentimento de cookies.
+  // if (cfg.adsenseClient) {
+  //   document.querySelectorAll('.ad-slot[data-slot]').forEach((slot) => {
+  //     const id = cfg.adsenseSlots?.[slot.dataset.slot];
+  //     if (!id) return;
+  //     const ins = document.createElement('ins');
+  //     ins.className = 'adsbygoogle';
+  //     ins.setAttribute('data-ad-client', cfg.adsenseClient);
+  //     ins.setAttribute('data-ad-slot', id);
+  //     ins.setAttribute('data-ad-format', 'auto');
+  //     ins.setAttribute('data-full-width-responsive', 'true');
+  //     slot.append(ins);
+  //     slot.hidden = false;
+  //     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { /* ignora */ }
+  //   });
+  // }
 }
 
 // Ao recusar (ou trocar para "apenas essenciais"), remove os anuncios ja
