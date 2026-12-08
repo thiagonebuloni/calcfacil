@@ -71,9 +71,10 @@ test('o post de compras internacionais usa o mesmo bloco de publicidade da calcu
   const afiliados = readFileSync(join(raiz, 'assets/js/ui/afiliados.js'), 'utf8');
   assert.match(post, /<div data-afiliado="importacao"><\/div>/);
   assert.match(app, /querySelectorAll\('\[data-afiliado\]'\)[\s\S]*?blocoAfiliado\(slot\.dataset\.afiliado\)/);
-  assert.match(afiliados, /Fones Earfun Clip Hi-Res — open-ear sem fio/);
-  assert.match(afiliados, /Earfun Clip — áudio sem fio com microfone/);
-  assert.match(afiliados, /Oferta Earfun — fones open-ear para chamadas/);
+  assert.match(afiliados, /Publicidade\/afiliados desativados/);
+  assert.doesNotMatch(afiliados, /Fones Earfun Clip Hi-Res/);
+  assert.doesNotMatch(afiliados, /Earfun Clip — áudio sem fio/);
+  assert.doesNotMatch(afiliados, /Oferta Earfun — fones open-ear/);
 });
 
 test('nenhum token do gerador ficou sem substituição', () => {
